@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { MessageSquare, Pencil, Plus, Trash2, Cpu, Search } from "lucide-react";
+import { MessageSquare, Pencil, Plus, Trash2, Cpu, Search, Zap } from "lucide-react";
 import { MemoryPanel } from "@/components/MemoryPanel";
 import {
   deleteChat,
@@ -158,6 +158,12 @@ export function ChatSidebar({
         className="mt-3 flex items-center gap-2 rounded-md border border-border px-3 py-2 font-display text-xs tracking-wider text-muted-foreground transition hover:border-primary hover:text-primary"
       >
         <Cpu size={14} /> NEXUS HUB
+      </Link>
+      <Link
+        to="/workflows"
+        className="mt-2 flex items-center gap-2 rounded-md border border-border px-3 py-2 font-display text-xs tracking-wider text-muted-foreground transition hover:border-primary hover:text-primary"
+      >
+        <Zap size={14} /> WORKFLOWS
       </Link>
     </aside>
   );
