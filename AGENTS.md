@@ -13,3 +13,6 @@
 - Desktop control lives in local-agent/nexus_agent.py: launch_app (already-running → Desktop → Desktop\Others → validated Windows search, all paths from %USERPROFILE%), idempotent show_desktop, double-click support, per-action window focusing, fast desktop_read (OCR opt-in). Desktop tests are mock-only in local-agent/test_desktop_actions.py — never touch real input devices in tests.
 - In-app UI grounding lives in local-agent/ufo_desktop.py and runs Microsoft UFO's vendored, MIT-licensed inspector/controller from local-agent/ufo_vendor/; keep upstream files intact, isolate NEXUS adaptation in the adapter, and keep nexus_agent.py limited to router mounting and tool registration.
 - Android routing uses device continuity (last active device) and demonstrative PC guards in src/lib/artemis/request-router.ts; app names alone never imply Android, so cross-platform apps don't hijack PC tasks.
+
+## Workflows
+- Workflows are deterministic (no LLM): src/lib/workflow/engine.ts maps each step to one local-agent/web tool call with per-step timeouts; persistence is browser storage via src/lib/workflow/store.ts — keeps runs instant and works offline in practice mode.
