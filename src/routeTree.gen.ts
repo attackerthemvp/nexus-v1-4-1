@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DevicesRouteImport } from './routes/devices'
 import { Route as ProviderHealthRouteImport } from './routes/provider-health'
+import { Route as WorkflowsRouteImport } from './routes/workflows'
 import { Route as ApiAiStatusRouteImport } from './routes/api/ai-status'
 import { Route as ApiArtemisLlmRouteImport } from './routes/api/artemis-llm'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
@@ -31,6 +32,11 @@ const DevicesRoute = DevicesRouteImport.update({
 const ProviderHealthRoute = ProviderHealthRouteImport.update({
   id: '/provider-health',
   path: '/provider-health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkflowsRoute = WorkflowsRouteImport.update({
+  id: '/workflows',
+  path: '/workflows',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAiStatusRoute = ApiAiStatusRouteImport.update({
@@ -63,6 +69,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/devices': typeof DevicesRoute
   '/provider-health': typeof ProviderHealthRoute
+  '/workflows': typeof WorkflowsRoute
   '/api/ai-status': typeof ApiAiStatusRoute
   '/api/artemis-llm': typeof ApiArtemisLlmRoute
   '/api/chat': typeof ApiChatRoute
@@ -73,6 +80,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/devices': typeof DevicesRoute
   '/provider-health': typeof ProviderHealthRoute
+  '/workflows': typeof WorkflowsRoute
   '/api/ai-status': typeof ApiAiStatusRoute
   '/api/artemis-llm': typeof ApiArtemisLlmRoute
   '/api/chat': typeof ApiChatRoute
@@ -84,6 +92,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/devices': typeof DevicesRoute
   '/provider-health': typeof ProviderHealthRoute
+  '/workflows': typeof WorkflowsRoute
   '/api/ai-status': typeof ApiAiStatusRoute
   '/api/artemis-llm': typeof ApiArtemisLlmRoute
   '/api/chat': typeof ApiChatRoute
@@ -96,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/devices'
     | '/provider-health'
+    | '/workflows'
     | '/api/ai-status'
     | '/api/artemis-llm'
     | '/api/chat'
@@ -106,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/devices'
     | '/provider-health'
+    | '/workflows'
     | '/api/ai-status'
     | '/api/artemis-llm'
     | '/api/chat'
@@ -116,6 +127,7 @@ export interface FileRouteTypes {
     | '/'
     | '/devices'
     | '/provider-health'
+    | '/workflows'
     | '/api/ai-status'
     | '/api/artemis-llm'
     | '/api/chat'
@@ -127,6 +139,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DevicesRoute: typeof DevicesRoute
   ProviderHealthRoute: typeof ProviderHealthRoute
+  WorkflowsRoute: typeof WorkflowsRoute
   ApiAiStatusRoute: typeof ApiAiStatusRoute
   ApiArtemisLlmRoute: typeof ApiArtemisLlmRoute
   ApiChatRoute: typeof ApiChatRoute
@@ -155,6 +168,13 @@ declare module '@tanstack/react-router' {
       path: '/provider-health'
       fullPath: '/provider-health'
       preLoaderRoute: typeof ProviderHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/workflows': {
+      id: '/workflows'
+      path: '/workflows'
+      fullPath: '/workflows'
+      preLoaderRoute: typeof WorkflowsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/ai-status': {
@@ -199,6 +219,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DevicesRoute: DevicesRoute,
   ProviderHealthRoute: ProviderHealthRoute,
+  WorkflowsRoute: WorkflowsRoute,
   ApiAiStatusRoute: ApiAiStatusRoute,
   ApiArtemisLlmRoute: ApiArtemisLlmRoute,
   ApiChatRoute: ApiChatRoute,
