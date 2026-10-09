@@ -16,7 +16,7 @@ export type WorkflowStep = {
   /** Primary value: app name, text, keys ("ctrl+s"), command, url, query, or ms. */
   value: string;
   /** Optional window title to focus first (type_text / hotkey). */
-  window?: string;
+  window?: string | undefined;
   /** Stop the whole run when this step fails (default true). */
   stopOnError?: boolean;
 };

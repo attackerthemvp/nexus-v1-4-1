@@ -334,7 +334,7 @@ function WorkflowsPage() {
   );
 }
 
-function StatusIcon({ status }: { status?: StepResult["status"] }) {
+function StatusIcon({ status }: { status?: StepResult["status"] | undefined }) {
   if (status === "running") return <Loader2 size={14} className="animate-spin text-primary" />;
   if (status === "done") return <CheckCircle2 size={14} className="text-primary" />;
   if (status === "failed") return <XCircle size={14} className="text-destructive" />;
