@@ -61,6 +61,16 @@ const PLACEHOLDER: Record<StepKind, string> = {
   delay: "500",
 };
 
+const FIELD: Record<StepKind, { label: string; hint: string }> = {
+  launch_app: { label: "App to open", hint: "Name as it appears on your Desktop or Start menu." },
+  type_text: { label: "Text to type", hint: "Use {{name}} to ask for a value before each run." },
+  hotkey: { label: "Keys to press", hint: "Join keys with +, e.g. ctrl+shift+s or enter." },
+  run_command: { label: "Command to run", hint: "Runs in a terminal on your PC." },
+  open_url: { label: "Website address", hint: "Opens in your browser." },
+  web_search: { label: "Search for", hint: "Searches the web and shows the results." },
+  delay: { label: "Wait (milliseconds)", hint: "1000 = 1 second. Max 60000." },
+};
+
 const input =
   "w-full rounded-md border border-border bg-input/60 px-2 py-1.5 font-mono text-xs text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none";
 
@@ -262,19 +272,36 @@ function WorkflowsPage() {
                       <select
                         value={s.kind}
                         onChange={(e) => updateStep(i, { kind: e.target.value as StepKind })}
-                        className={`${input} w-40 shrink-0`}
+                        className={`${input} w-44 shrink-0`}
                       >
                         {(Object.keys(STEP_LABELS) as StepKind[]).map((k) => (
                           <option key={k} value={k}>{STEP_LABELS[k]}</option>
                         ))}
                       </select>
-                      <input value={s.value} placeholder={PLACEHOLDER[s.kind]} onChange={(e) => updateStep(i, { value: e.target.value })} className={input} />
+                      <div className="flex-1" />
+                      <button onClick={() => moveStep(i, -1)} title="Move up" className="text-muted-foreground hover:text-primary"><ArrowUp size={14} /></button>
+                      <button onClick={() => moveStep(i, 1)} title="Move down" className="text-muted-foreground hover:text-primary"><ArrowDown size={14} /></button>
+                      <button onClick={() => update({ steps: draft.steps.filter((_, j) => j !== i) })} title="Delete step" className="text-muted-foreground hover:text-destructive"><Trash2 size={14} /></button>
+                    </div>
+                    <div className="mt-2 grid gap-2 pl-7 sm:grid-cols-[1fr_auto]">
+                      <label className="block space-y-1">
+                        <span className="font-mono text-[11px] text-primary">{FIELD[s.kind].label}</span>
+                        <input
+                          value={s.value}
+                          type={s.kind === "delay" ? "number" : "text"}
+                          min={s.kind === "delay" ? 0 : undefined}
+                          placeholder={`e.g. ${PLACEHOLDER[s.kind]}`}
+                          onChange={(e) => updateStep(i, { value: e.target.value })}
+                          className={`${input} ${!s.value.trim() ? "border-destructive/60" : ""}`}
+                        />
+                        <span className="block font-mono text-[10px] text-muted-foreground">{FIELD[s.kind].hint}</span>
+                      </label>
                       {(s.kind === "type_text" || s.kind === "hotkey") && (
-                        <input value={s.window ?? ""} placeholder="window (optional)" onChange={(e) => updateStep(i, { window: e.target.value })} className={`${input} w-36 shrink-0`} />
+                        <label className="block space-y-1 sm:w-44">
+                          <span className="font-mono text-[11px] text-primary">In window (optional)</span>
+                          <input value={s.window ?? ""} placeholder="e.g. Notepad" onChange={(e) => updateStep(i, { window: e.target.value })} className={input} />
+                        </label>
                       )}
-                      <button onClick={() => moveStep(i, -1)} className="text-muted-foreground hover:text-primary"><ArrowUp size={14} /></button>
-                      <button onClick={() => moveStep(i, 1)} className="text-muted-foreground hover:text-primary"><ArrowDown size={14} /></button>
-                      <button onClick={() => update({ steps: draft.steps.filter((_, j) => j !== i) })} className="text-muted-foreground hover:text-destructive"><Trash2 size={14} /></button>
                     </div>
                     {r?.output && (
                       <pre className={`mt-2 max-h-32 overflow-auto whitespace-pre-wrap rounded bg-muted/30 p-2 font-mono text-[11px] ${r.status === "failed" ? "text-destructive" : "text-muted-foreground"}`}>
