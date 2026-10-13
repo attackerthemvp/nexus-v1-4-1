@@ -338,7 +338,8 @@ function WorkflowsPage() {
                 </button>
               ) : (
                 <button
-                  disabled={!draft.steps.length}
+                  disabled={!draft.steps.length || draft.steps.some((st) => !st.value.trim())}
+                  title={draft.steps.some((st) => !st.value.trim()) ? "Fill in every step first" : undefined}
                   onClick={run}
                   className="flex items-center gap-2 rounded-md border border-primary/60 bg-primary/15 px-4 py-2 font-display text-sm tracking-wider text-primary hover:bg-primary/25 disabled:opacity-40 glow-ring"
                 >
