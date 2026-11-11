@@ -16,3 +16,6 @@
 
 ## Workflows
 - Workflows are deterministic (no LLM): src/lib/workflow/engine.ts maps each step to one local-agent/web tool call with per-step timeouts; persistence is browser storage via src/lib/workflow/store.ts — keeps runs instant and works offline in practice mode.
+
+## Chat rendering
+- Render assistant Markdown through react-markdown with GFM, sanitization before syntax highlighting, and shared styles scoped to `.markdown-response` so saved history and incremental updates stay consistent and safe.

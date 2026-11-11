@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import ReactMarkdown from "react-markdown";
+import { AssistantMarkdown } from "@/components/AssistantMarkdown";
 import { ArcReactor } from "@/components/ArcReactor";
 import { ChatSidebar } from "@/components/ChatSidebar";
 import { checkAgentStatus, executeTool } from "@/lib/jarvis-agent";
@@ -224,8 +224,11 @@ export function JarvisChat({
   }, [agentEnabled, pollSeconds]);
 
   useEffect(() => {
-    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
-  }, [messages, thinking]);
+    scrollRef.current?.scrollTo({
+      top: scrollRef.current.scrollHeight,
+      behavior: busy ? "auto" : "smooth",
+    });
+  }, [messages, thinking, busy]);
 
   async function callModel(history: Msg[], memories: string[]): Promise<any> {
     const apiMsgs = pruneHistory(history)
@@ -875,9 +878,7 @@ function MessageBubble({
         <div className="text-[10px] font-display tracking-widest mb-1 text-primary/70">
           {isUser ? "USER" : "NEXUS"}
         </div>
-        <div className="prose prose-sm prose-invert max-w-none [&_*]:text-foreground [&_code]:text-accent [&_a]:text-primary">
-          <ReactMarkdown>{text || "*…*"}</ReactMarkdown>
-        </div>
+        <AssistantMarkdown content={text || "*…*"} />
       </div>
     </div>
   );

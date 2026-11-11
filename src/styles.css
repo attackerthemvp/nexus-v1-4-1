@@ -255,3 +255,158 @@ html[data-nexus-density="compact"] {
 html[data-nexus-density="compact"] .panel {
   backdrop-filter: blur(8px);
 }
+
+/* Readable, safe Markdown for assistant reports and chat messages. */
+.markdown-response {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--color-foreground);
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.markdown-response > :first-child { margin-top: 0; }
+.markdown-response > :last-child { margin-bottom: 0; }
+.markdown-response p { margin: 0.85rem 0; }
+
+.markdown-response h1,
+.markdown-response h2,
+.markdown-response h3 {
+  color: var(--color-foreground);
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-weight: 650;
+  letter-spacing: 0;
+  line-height: 1.3;
+  margin: 1.45rem 0 0.65rem;
+}
+
+.markdown-response h1 { font-size: 1.65rem; }
+.markdown-response h2 { font-size: 1.35rem; }
+.markdown-response h3 { font-size: 1.12rem; }
+
+.markdown-response ul,
+.markdown-response ol {
+  margin: 0.75rem 0;
+  padding-left: 1.55rem;
+}
+
+.markdown-response ul { list-style: disc; }
+.markdown-response ol { list-style: decimal; }
+.markdown-response li { padding-left: 0.2rem; margin: 0.28rem 0; }
+.markdown-response li::marker { color: var(--color-primary); }
+
+.markdown-response blockquote {
+  border-left: 3px solid var(--color-primary);
+  color: var(--color-muted-foreground);
+  margin: 1rem 0;
+  padding: 0.1rem 0 0.1rem 1rem;
+}
+
+.markdown-response blockquote > :first-child { margin-top: 0; }
+.markdown-response blockquote > :last-child { margin-bottom: 0; }
+
+.markdown-response hr {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  margin: 1.4rem 0;
+}
+
+.markdown-response a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  overflow-wrap: anywhere;
+}
+
+.markdown-response a:hover { color: var(--color-accent); }
+
+.markdown-response :not(pre) > code {
+  background: var(--color-muted);
+  border: 1px solid var(--color-border);
+  border-radius: 0.25rem;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 0.08em 0.32em;
+}
+
+.markdown-response pre {
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  margin: 1rem 0;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 1rem;
+  white-space: pre;
+}
+
+.markdown-response pre code {
+  background: transparent;
+  border: 0;
+  color: var(--color-foreground);
+  display: block;
+  font-family: var(--font-mono);
+  font-size: inherit;
+  padding: 0;
+  width: max-content;
+  min-width: 100%;
+}
+
+.markdown-table-wrap {
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  margin: 1.1rem 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.markdown-response table {
+  border-collapse: collapse;
+  min-width: 28rem;
+  width: 100%;
+  text-align: left;
+}
+
+.markdown-response th,
+.markdown-response td {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.65rem 0.85rem;
+  vertical-align: top;
+}
+
+.markdown-response th {
+  background: var(--color-muted);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.markdown-response tbody tr:nth-child(even) {
+  background: color-mix(in oklab, var(--color-muted) 42%, transparent);
+}
+
+.markdown-response tbody tr:last-child td { border-bottom: 0; }
+.markdown-response .hljs-comment,
+.markdown-response .hljs-quote { color: var(--color-muted-foreground); font-style: italic; }
+.markdown-response .hljs-keyword,
+.markdown-response .hljs-selector-tag,
+.markdown-response .hljs-literal,
+.markdown-response .hljs-section { color: var(--color-primary); }
+.markdown-response .hljs-string,
+.markdown-response .hljs-doctag,
+.markdown-response .hljs-regexp,
+.markdown-response .hljs-addition { color: var(--color-accent); }
+.markdown-response .hljs-number,
+.markdown-response .hljs-built_in,
+.markdown-response .hljs-symbol,
+.markdown-response .hljs-bullet { color: var(--color-chart-4); }
+.markdown-response .hljs-title,
+.markdown-response .hljs-function,
+.markdown-response .hljs-attr { color: var(--color-chart-3); }
+.markdown-response .hljs-meta,
+.markdown-response .hljs-variable,
+.markdown-response .hljs-params { color: var(--color-chart-2); }
+.markdown-response .hljs-deletion { color: var(--color-destructive); }
